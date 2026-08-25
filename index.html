@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Joints — Group 4 Presentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated mesh background -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+    <!-- Floating particle decoration -->
+    <div class="particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="badge">Group 4 · Biology Presentation</div>
+            <h1 class="title">
+                <span class="title-main">Fixed Joints</span>
+                <span class="title-sub">Why do some joints in your body barely move at all?</span>
+            </h1>
+
+            <div class="meta-grid">
+                <div class="meta-card">
+                    <div class="meta-label">Essential Question</div>
+                    <p>Why do some joints allow very little or no movement, and what is their job?</p>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label">Learning Objective</div>
+                    <p>By the end of our presentation, our classmates will be able to define a fixed joint, name the three types (sutures, syndesmoses, gomphoses), and explain why they are important for stability.</p>
+                </div>
+            </div>
+
+            <div class="scroll-hint" aria-hidden="true">
+                <span>Scroll to explore</span>
+                <div class="arrow"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Simple Explanation -->
+        <section class="section explanation" id="explanation">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">01</span>
+                    <h2>Simple Explanation</h2>
+                    <p class="lead">The fixed joint — explained in our own words.</p>
+                </div>
+
+                <div class="explain-grid">
+                    <div class="explain-text">
+                        <p>
+                            A <strong>fixed joint</strong> (also called a <em>synarthrosis</em>) is a joint in your body that
+                            basically <strong>does not move</strong>. It exists to make parts of your body strong and
+                            stable, not bendy.
+                        </p>
+                        <p>
+                            Instead of being separated by a fluid-filled space like other joints, the bones in a fixed joint
+                            are <strong>pressed tightly together</strong> with only a thin layer of tough, fibrous tissue
+                            between them. Think of it like puzzle pieces snapped together — the bones lock in place so they
+                            cannot wiggle, slide or twist.
+                        </p>
+                        <p>
+                            There are <strong>three kinds</strong> of fixed joints: <strong>sutures</strong> in the skull,
+                            <strong>syndesmoses</strong> between long bones (like the tibia and fibula in your ankle), and
+                            <strong>gomphoses</strong> that hold your teeth in your jaw.
+                        </p>
+                        <p>
+                            Without fixed joints, your skull would not protect your brain, your teeth would fall out, and
+                            your leg bones would not stay lined up when you walk.
+                        </p>
+                    </div>
+
+                    <aside class="key-facts">
+                        <h3>Key Facts</h3>
+                        <ul>
+                            <li><strong>Other name:</strong> Synarthrosis (means "together joint")</li>
+                            <li><strong>Movement:</strong> None, or almost none</li>
+                            <li><strong>Job:</strong> Give the body stability and protection</li>
+                            <li><strong>Connection:</strong> Bones joined by fibrous tissue</li>
+                            <li><strong>3 types:</strong> Sutures, Syndesmoses, Gomphoses</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Diagram -->
+        <section class="section diagram" id="diagram">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">02</span>
+                    <h2>Labelled Diagram</h2>
+                    <p class="lead">The three types of fixed joints — tap or hover any part to learn what it does.</p>
+                </div>
+
+                <div class="diagram-tabs">
+                    <button class="d-tab active" data-tab="suture">Suture (Skull)</button>
+                    <button class="d-tab" data-tab="syndesmosis">Syndesmosis (Ankle)</button>
+                    <button class="d-tab" data-tab="gomphosis">Gomphosis (Tooth)</button>
+                </div>
+
+                <div class="diagram-stage">
+                    <div class="diagram-card">
+                        <!-- Fixed Joints Diagram -->
+                        <svg viewBox="0 0 760 560" class="joint-svg" id="diagramSvg" role="img" aria-labelledby="diagramTitle">
+                            <title id="diagramTitle">Three types of fixed joints</title>
+                            <defs>
+                                <linearGradient id="boneGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fff7e6"/>
+                                    <stop offset="100%" stop-color="#e8c47a"/>
+                                </linearGradient>
+                                <linearGradient id="fiberGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#9d80ff"/>
+                                    <stop offset="100%" stop-color="#5fa8ff"/>
+                                </linearGradient>
+                                <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#d8d8e0"/>
+                                </linearGradient>
+                                <radialGradient id="brainGrad" cx="50%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#ffb3d1"/>
+                                    <stop offset="100%" stop-color="#c45c8a"/>
+                                </radialGradient>
+                                <linearGradient id="bgCardGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="rgba(124,92,255,0.10)"/>
+                                    <stop offset="100%" stop-color="rgba(95,168,255,0.05)"/>
+                                </linearGradient>
+                                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                                    <feOffset dx="0" dy="2" result="offsetblur"/>
+                                    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+                                    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                                <marker id="chewArrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#ffd166"/>
+                                </marker>
+                            </defs>
+
+                            <!-- ===== SUTURE (SKULL) VIEW ===== -->
+                            <g id="view-suture">
+                                <!-- Background plate -->
+                                <rect x="50" y="50" width="600" height="420" rx="20" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+
+                                <!-- Top skull bone -->
+                                <path d="M 80 100
+                                         L 150 80 L 220 95
+                                         L 230 130 L 250 120 L 280 140 L 320 125
+                                         L 360 145 L 400 130 L 440 150 L 480 135
+                                         L 520 155 L 560 140 L 620 160
+                                         L 620 250 L 80 250 Z"
+                                      fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+
+                                <!-- Serrate suture line (zigzag) -->
+                                <path d="M 80 250
+                                         L 110 240 L 130 260 L 150 245 L 180 265 L 200 250
+                                         L 220 270 L 250 255 L 280 275 L 310 260 L 340 280
+                                         L 370 265 L 400 285 L 430 270 L 460 290 L 490 275
+                                         L 520 295 L 550 280 L 580 295 L 620 285"
+                                      fill="none" stroke="#7a2d2d" stroke-width="3"/>
+
+                                <!-- Fibrous tissue layer -->
+                                <path d="M 80 255
+                                         L 110 245 L 130 265 L 150 250 L 180 270 L 200 255
+                                         L 220 275 L 250 260 L 280 280 L 310 265 L 340 285
+                                         L 370 270 L 400 290 L 430 275 L 460 295 L 490 280
+                                         L 520 300 L 550 285 L 580 300 L 620 290
+                                         L 620 270 L 580 280 L 550 265 L 520 280 L 490 260
+                                         L 460 275 L 430 255 L 400 270 L 370 250 L 340 265
+                                         L 310 245 L 280 260 L 250 240 L 220 255 L 200 235
+                                         L 180 250 L 150 230 L 130 245 L 110 225 L 80 235 Z"
+                                      fill="url(#fiberGrad)" opacity="0.6" stroke="#5fa8ff" stroke-width="1"/>
+
+                                <!-- Bottom skull bone -->
+                                <path d="M 80 270
+                                         L 110 260 L 130 280 L 150 265 L 180 285 L 200 270
+                                         L 220 290 L 250 275 L 280 295 L 310 280 L 340 300
+                                         L 370 285 L 400 305 L 430 290 L 460 310 L 490 295
+                                         L 520 315 L 550 300 L 580 315 L 620 305
+                                         L 620 460 L 80 460 Z"
+                                      fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+
+                                <!-- Leader lines + labels -->
+                                <line x1="200" y1="150" x2="100" y2="60" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+                                <text x="95" y="55" text-anchor="end" class="bone-label">SKULL BONE (1)</text>
+
+                                <line x1="300" y1="265" x2="100" y2="120" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="95" y="115" text-anchor="end" class="bone-label small red">SERRATE SUTURE LINE</text>
+
+                                <line x1="400" y1="275" x2="100" y2="180" stroke="#7c5cff" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="95" y="175" text-anchor="end" class="bone-label small blue">FIBROUS TISSUE</text>
+
+                                <line x1="200" y1="400" x2="100" y2="420" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+                                <text x="95" y="425" text-anchor="end" class="bone-label">SKULL BONE (2)</text>
+
+                                <line x1="500" y1="200" x2="660" y2="100" stroke="#3a8a4a" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="665" y="105" class="bone-label small green">PROTECTS THE BRAIN</text>
+                            </g>
+
+                            <!-- ===== SYNDESMOSIS (ANKLE) VIEW — hidden by default ===== -->
+                            <g id="view-syndesmosis" style="display:none;">
+                                <rect x="50" y="50" width="600" height="420" rx="20" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+
+                                <!-- Tibia (left) -->
+                                <path d="M 200 60 L 320 60 L 330 280 L 200 280 Z" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+                                <text x="245" y="170" text-anchor="middle" class="bone-label">TIBIA</text>
+
+                                <!-- Fibula (right) -->
+                                <path d="M 380 80 L 460 80 L 470 280 L 380 280 Z" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+                                <text x="425" y="170" text-anchor="middle" class="bone-label">FIBULA</text>
+
+                                <!-- Interosseous membrane (fibrous sheet) -->
+                                <rect x="320" y="80" width="60" height="200" fill="url(#fiberGrad)" opacity="0.6" stroke="#5fa8ff" stroke-width="1"/>
+
+                                <!-- Membrane fiber pattern -->
+                                <line x1="325" y1="100" x2="375" y2="110" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="325" y1="130" x2="375" y2="135" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="325" y1="160" x2="375" y2="155" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="325" y1="190" x2="375" y2="195" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="325" y1="220" x2="375" y2="215" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="325" y1="250" x2="375" y2="255" stroke="#fff" stroke-width="1" opacity="0.5"/>
+
+                                <!-- Syndesmosis callout -->
+                                <line x1="350" y1="180" x2="500" y2="180" stroke="#7c5cff" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="505" y="185" class="bone-label small blue">INTEROSSEOUS MEMBRANE</text>
+                                <text x="505" y="205" class="bone-label small" fill="#aab3d6">(long fibrous cord)</text>
+
+                                <!-- Bones continue down -->
+                                <path d="M 200 290 L 330 290 L 340 480 L 200 480 Z" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+                                <path d="M 380 290 L 470 290 L 480 480 L 380 480 Z" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+
+                                <!-- Distal syndesmosis joint at ankle -->
+                                <ellipse cx="350" cy="280" rx="70" ry="14" fill="rgba(255,209,102,0.4)" stroke="#ffd166" stroke-width="2"/>
+                                <line x1="350" y1="280" x2="100" y2="380" stroke="#ffd166" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="95" y="385" text-anchor="end" class="bone-label small" fill="#ffd166">DISTAL SYNDESMOSIS</text>
+
+                                <!-- Stability note -->
+                                <line x1="600" y1="380" x2="650" y2="100" stroke="#3a8a4a" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="655" y="105" class="bone-label small green">STABILIZES THE</text>
+                                <text x="655" y="120" class="bone-label small green">ANKLE JOINT</text>
+                            </g>
+
+                            <!-- ===== GOMPHOSIS (TOOTH) VIEW — hidden by default ===== -->
+                            <g id="view-gomphosis" style="display:none;">
+                                <rect x="50" y="50" width="600" height="420" rx="20" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+
+                                <!-- Jaw bone (alveolar socket) -->
+                                <path d="M 200 280 L 500 280 L 500 460 L 200 460 Z" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="2"/>
+                                <!-- Socket hole -->
+                                <path d="M 280 280 L 420 280 L 410 380 L 290 380 Z" fill="rgba(0,0,0,0.5)" stroke="#7a2d2d" stroke-width="2"/>
+                                <text x="350" y="450" text-anchor="middle" class="bone-label">JAW BONE (ALVEOLAR SOCKET)</text>
+
+                                <!-- Tooth -->
+                                <path d="M 290 280
+                                         Q 295 220 320 180
+                                         Q 350 150 380 180
+                                         Q 405 220 410 280 Z"
+                                      fill="url(#toothGrad)" stroke="#999" stroke-width="2"/>
+                                <!-- Tooth crown highlight -->
+                                <ellipse cx="350" cy="200" rx="25" ry="15" fill="#ffffff" opacity="0.5"/>
+
+                                <!-- Tooth roots -->
+                                <path d="M 305 280 L 295 320 L 305 360 L 315 320 Z" fill="url(#toothGrad)" stroke="#999" stroke-width="1.5"/>
+                                <path d="M 395 280 L 405 320 L 395 360 L 385 320 Z" fill="url(#toothGrad)" stroke="#999" stroke-width="1.5"/>
+
+                                <!-- Periodontal ligament (fibrous) -->
+                                <rect x="295" y="278" width="110" height="6" fill="url(#fiberGrad)" opacity="0.8"/>
+                                <rect x="295" y="360" width="110" height="6" fill="url(#fiberGrad)" opacity="0.8"/>
+                                <rect x="290" y="280" width="6" height="100" fill="url(#fiberGrad)" opacity="0.8"/>
+                                <rect x="404" y="280" width="6" height="100" fill="url(#fiberGrad)" opacity="0.8"/>
+
+                                <!-- Labels -->
+                                <line x1="350" y1="200" x2="180" y2="80" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+                                <text x="175" y="75" text-anchor="end" class="bone-label">TOOTH</text>
+
+                                <line x1="350" y1="285" x2="180" y2="180" stroke="#7c5cff" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="175" y="175" text-anchor="end" class="bone-label small blue">PERIODONTAL LIGAMENT</text>
+
+                                <line x1="350" y1="400" x2="180" y2="380" stroke="#fff" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+                                <text x="175" y="375" text-anchor="end" class="bone-label small">JAW BONE</text>
+
+                                <line x1="500" y1="220" x2="650" y2="80" stroke="#3a8a4a" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                                <text x="655" y="85" class="bone-label small green">PEG &amp; SOCKET</text>
+                                <text x="655" y="100" class="bone-label small green">JOINT</text>
+                            </g>
+                        </svg>
+
+                        <div class="diagram-tip" id="diagramTip">Hover or click the buttons above to switch views</div>
+                    </div>
+
+                    <div class="diagram-legend">
+                        <h3>What each part does</h3>
+                        <button class="tip-btn" data-info="Two flat bones of the skull that lock together like puzzle pieces.">Skull Bones</button>
+                        <button class="tip-btn" data-info="A zigzag or wavy line where two skull bones meet and lock together.">Serrate Suture</button>
+                        <button class="tip-btn" data-info="A thin layer of tough, stretchy tissue that holds the bones together.">Fibrous Tissue</button>
+                        <button class="tip-btn" data-info="The thicker band of fibrous tissue between the tibia and fibula.">Interosseous Membrane</button>
+                        <button class="tip-btn" data-info="Tiny strong fibers that anchor each tooth root to the jaw bone.">Periodontal Ligament</button>
+                        <button class="tip-btn" data-info="A peg-and-socket shape — the tooth root fits inside the jaw like a peg in a hole.">Alveolar Socket</button>
+                        <p class="legend-note">Click any part to learn what it does.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Real-life Movement / Example -->
+        <section class="section movement" id="movement">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">03</span>
+                    <h2>Real-Life Examples</h2>
+                    <p class="lead">Fixed joints are hiding in places you use every single day.</p>
+                </div>
+
+                <div class="demo-stage">
+                    <div class="example-list">
+                        <h3>Where to find them</h3>
+                        <div class="example-card">
+                            <span class="ex-icon">🧠</span>
+                            <div>
+                                <strong>Your skull</strong>
+                                <p>The bones of your skull are joined by sutures. They fuse to form a hard helmet that protects your brain.</p>
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <span class="ex-icon">🦷</span>
+                            <div>
+                                <strong>Your teeth</strong>
+                                <p>Every tooth is held in your jaw by a gomphosis. The periodontal ligament anchors the tooth root in its socket.</p>
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <span class="ex-icon">🦵</span>
+                            <div>
+                                <strong>Your ankle</strong>
+                                <p>The tibia and fibula are joined by a syndesmosis. It keeps the two leg bones together so your ankle stays stable.</p>
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <span class="ex-icon">🤰</span>
+                            <div>
+                                <strong>When you were born</strong>
+                                <p>A baby's skull has soft spots (fontanelles) so the head can squeeze through the birth canal. The sutures slowly fuse as the child grows.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-canvas-wrap">
+                        <h3>Try the stability test</h3>
+                        <p class="demo-instructions">Press the button to push on the skull. Watch how the bones stay locked together — they don't move.</p>
+
+                        <div class="demo-control">
+                            <button id="pushBtn" class="primary-btn">Push the skull 💪</button>
+                            <button id="resetBtn" class="ghost-btn">Reset</button>
+                            <p class="hint">Press <kbd>P</kbd> to push, <kbd>R</kbd> to reset.</p>
+                        </div>
+
+                        <svg viewBox="0 0 500 350" class="demo-svg" id="skullSvg" aria-label="Skull showing fixed joint stability">
+                            <!-- Skull background -->
+                            <ellipse cx="250" cy="180" rx="180" ry="130" fill="url(#boneGrad)" stroke="#7a5a1f" stroke-width="3"/>
+                            <!-- Eye sockets -->
+                            <ellipse cx="180" cy="170" rx="28" ry="22" fill="rgba(0,0,0,0.6)"/>
+                            <ellipse cx="320" cy="170" rx="28" ry="22" fill="rgba(0,0,0,0.6)"/>
+                            <!-- Nose -->
+                            <path d="M 250 200 L 235 230 L 265 230 Z" fill="rgba(0,0,0,0.5)"/>
+
+                            <!-- Suture line (zigzag across skull) -->
+                            <path id="skullSuture" d="M 80 130
+                                                     L 110 120 L 130 140 L 150 125 L 180 145
+                                                     L 210 130 L 240 150 L 270 135 L 300 155
+                                                     L 330 140 L 360 160 L 390 145 L 420 160"
+                                  fill="none" stroke="#7a2d2d" stroke-width="3"
+                                  style="transition: stroke 0.3s ease;"/>
+
+                            <!-- Pushing hand -->
+                            <g id="pushingHand" style="opacity:0; transition: opacity 0.4s ease;">
+                                <circle cx="60" cy="200" r="30" fill="#ffd5b3" stroke="#7a5a1f" stroke-width="2"/>
+                                <text x="60" y="205" text-anchor="middle" class="bone-label small">👊</text>
+                            </g>
+
+                            <!-- Force arrows -->
+                            <g id="forceArrows" style="opacity:0; transition: opacity 0.4s ease;">
+                                <line x1="80" y1="180" x2="100" y2="180" stroke="#ff6b6b" stroke-width="3" marker-end="url(#forceArrow)"/>
+                                <line x1="420" y1="180" x2="400" y2="180" stroke="#3a8a4a" stroke-width="3" marker-end="url(#forceArrow2)"/>
+                            </g>
+
+                            <defs>
+                                <marker id="forceArrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#ff6b6b"/>
+                                </marker>
+                                <marker id="forceArrow2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#3a8a4a"/>
+                                </marker>
+                            </defs>
+
+                            <!-- Stability badge -->
+                            <g id="stabilityBadge" style="opacity:0; transition: opacity 0.5s ease;">
+                                <rect x="160" y="40" width="180" height="50" rx="25" fill="rgba(58,210,159,0.9)" stroke="#fff" stroke-width="2"/>
+                                <text x="250" y="72" text-anchor="middle" fill="#fff" font-weight="700" font-size="20">🔒 LOCKED IN PLACE</text>
+                            </g>
+                        </svg>
+
+                        <div class="stability-meter">
+                            <div class="stab-label">Movement of the joint</div>
+                            <div class="stab-value" id="stabValue">0 mm</div>
+                            <div class="stab-bar"><div class="stab-fill" id="stabFill"></div></div>
+                            <p class="stab-note">No matter how hard you push, the suture holds the bones together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Class Question -->
+        <section class="section question" id="question">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">04</span>
+                    <h2>Question for the Class</h2>
+                    <p class="lead">Think carefully — there is no single "right" answer.</p>
+                </div>
+
+                <div class="question-card">
+                    <div class="q-mark">?</div>
+                    <h3>If the bones of your skull were not joined by fixed joints, what could go wrong with your body?</h3>
+                    <p class="q-hint">Hint: Think about your brain, your head shape, and everyday actions like chewing and talking.</p>
+                    <div class="answer-area">
+                        <textarea id="classAnswer" placeholder="Type your thoughts here..." rows="3"></textarea>
+                        <button id="submitAnswer" class="primary-btn">Share my idea</button>
+                    </div>
+                    <div class="responses" id="responses">
+                        <h4>Class responses</h4>
+                        <ul id="responseList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Structure & Function -->
+        <section class="section function" id="function">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">05</span>
+                    <h2>Structure & Function</h2>
+                    <p class="lead">How fixed joints are built and what they actually do.</p>
+                </div>
+
+                <div class="function-grid">
+                    <div class="function-card">
+                        <div class="fc-icon">🧩</div>
+                        <h3>Bones Locked Together</h3>
+                        <p>Two bones are pressed tightly against each other. They cannot slide, twist, or rotate because the joint has no gap.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="fc-icon">🧬</div>
+                        <h3>Fibrous Tissue</h3>
+                        <p>A thin layer of tough fibers (collagen) sits between the bones. It glues them together like cement between bricks.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="fc-icon">🛡️</div>
+                        <h3>Protects Vital Parts</h3>
+                        <p>The skull sutures protect the brain, the gomphoses keep teeth anchored, and syndesmoses keep long bones aligned.</p>
+                    </div>
+                    <div class="function-card">
+                        <div class="fc-icon">⚖️</div>
+                        <h3>Gives Stability</h3>
+                        <p>Fixed joints don't bend — they are built for strength, not movement. They form the rigid framework of the body.</p>
+                    </div>
+                </div>
+
+                <div class="function-callout">
+                    <h3>Why don't they move?</h3>
+                    <p>Unlike hinge or ball-and-socket joints, fixed joints have <strong>no synovial fluid</strong> and no cartilage. The bones are simply fused together with fibrous tissue, so movement is impossible.</p>
+                    <div class="stab">Sutures fuse completely in adulthood — the bones actually grow into one solid piece.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: The Three Types -->
+        <section class="section muscles" id="muscles">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">06</span>
+                    <h2>The Three Types of Fixed Joints</h2>
+                    <p class="lead">Each type has its own shape, location, and job.</p>
+                </div>
+
+                <div class="muscle-tabs">
+                    <button class="m-tab active" data-tab="suture-detail">Sutures</button>
+                    <button class="m-tab" data-tab="syndesmosis-detail">Syndesmoses</button>
+                    <button class="m-tab" data-tab="gomphosis-detail">Gomphoses</button>
+                </div>
+
+                <div class="muscle-content">
+                    <div class="m-panel active" id="panel-suture-detail">
+                        <h3>🧠 Sutures — Found in the Skull</h3>
+                        <p style="text-align:center;color:var(--text-dim);max-width:760px;margin:0 auto 24px;">
+                            Sutures are the wiggly, zigzag seams between the bones of the skull. The shapes lock together so the skull cannot fall apart.
+                        </p>
+                        <div class="m-flex">
+                            <div class="m-block flex">
+                                <h4>🟦 Plane SUTURE</h4>
+                                <p>The edges of the bones are <strong>fairly smooth and straight</strong>. They meet in a simple line.</p>
+                                <p style="margin-top:8px;"><em>Example:</em> the joint between the two nasal bones in your nose.</p>
+                            </div>
+                            <div class="m-block ext">
+                                <h4>⚡ Serrate SUTURE</h4>
+                                <p>The most common kind. The edges have <strong>sharp teeth that fit together like a zipper</strong>.</p>
+                                <p style="margin-top:8px;"><em>Example:</em> the sagittal suture running down the middle of your skull.</p>
+                            </div>
+                            <div class="m-block flex">
+                                <h4>📐 Lap SUTURE</h4>
+                                <p>The edge of one bone <strong>overlaps</strong> the other, like roof shingles.</p>
+                                <p style="margin-top:8px;"><em>Example:</em> the squamous suture on the side of your skull.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-panel" id="panel-syndesmosis-detail">
+                        <h3>🦵 Syndesmoses — Between Long Bones</h3>
+                        <p style="text-align:center;color:var(--text-dim);max-width:760px;margin:0 auto 24px;">
+                            A syndesmosis is a fixed joint where two long bones are joined by a <strong>cord or sheet of fibrous tissue</strong>.
+                        </p>
+                        <div class="m-flex">
+                            <div class="m-block flex">
+                                <h4>🦴 Distal Tibiofibular</h4>
+                                <p>The <strong>tibia and fibula</strong> in the lower leg are tied together by the interosseous membrane. This stabilizes the ankle.</p>
+                            </div>
+                            <div class="m-block ext">
+                                <h4>💪 Radioulnar Membrane</h4>
+                                <p>A similar sheet joins the <strong>radius and ulna</strong> in the forearm, keeping the two arm bones aligned.</p>
+                            </div>
+                            <div class="m-block flex">
+                                <h4>📏 Length of Fibers</h4>
+                                <p>The amount of movement depends on <strong>how long the fibers are</strong>. Longer fibers = slightly more give. Shorter fibers = tighter joint.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-panel" id="panel-gomphosis-detail">
+                        <h3>🦷 Gomphoses — Tooth in Socket</h3>
+                        <p style="text-align:center;color:var(--text-dim);max-width:760px;margin:0 auto 24px;">
+                            A gomphosis is the joint that holds each tooth in your jaw. It's called a "peg-and-socket" joint because the tooth root fits into a hole in the bone.
+                        </p>
+                        <div class="m-flex">
+                            <div class="m-block flex">
+                                <h4>🦷 The Tooth Root</h4>
+                                <p>The <strong>root</strong> of the tooth is shaped like a peg. It sits inside a socket in the jaw bone (the mandible or maxilla).</p>
+                            </div>
+                            <div class="m-block ext">
+                                <h4>🧬 Periodontal Ligament</h4>
+                                <p>Tiny fibers called the <strong>periodontal ligament</strong> hold the tooth in place — strong enough to chew, slightly stretchy to absorb shock.</p>
+                            </div>
+                            <div class="m-block flex">
+                                <h4>🔒 Why It Matters</h4>
+                                <p>Without gomphoses, your teeth would <strong>fall out</strong>. It is the only joint in the body where a bone meets a tooth instead of another bone.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Importance & Function -->
+        <section class="section vessels" id="vessels">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">07</span>
+                    <h2>Why Are Fixed Joints Important?</h2>
+                    <p class="lead">They may not move, but they do some of the most important jobs in your body.</p>
+                </div>
+
+                <div class="vn-grid">
+                    <div class="vn-card">
+                        <h3>🧠 Brain Protection</h3>
+                        <p>The skull sutures form a <strong>rigid helmet</strong> around the brain. Without them, even a small bump could cause serious injury.</p>
+                        <ul>
+                            <li><strong>Sutures:</strong> Surround and protect the brain</li>
+                            <li><strong>Strength:</strong> Stronger than a single solid plate because the seams absorb impact</li>
+                            <li><strong>Birth help:</strong> Soft fontanelles let the baby's skull flex during birth</li>
+                            <li><strong>Growth:</strong> Sutures stay slightly open in childhood so the brain can grow</li>
+                        </ul>
+                    </div>
+
+                    <div class="vn-card">
+                        <h3>🦷 Tooth &amp; Bone Stability</h3>
+                        <p>Fixed joints keep teeth in place and keep long bones aligned so the body can move correctly.</p>
+                        <ul>
+                            <li><strong>Gomphoses:</strong> Anchor each tooth so you can bite and chew</li>
+                            <li><strong>Syndesmoses:</strong> Hold the tibia and fibula together at the ankle</li>
+                            <li><strong>Forearm support:</strong> The radioulnar membrane lets you twist your wrist without bones separating</li>
+                            <li><strong>Body framework:</strong> Fixed joints are the "anchor points" of the skeleton</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Clinical Significance -->
+        <section class="section clinical" id="clinical">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">08</span>
+                    <h2>Clinical Significance</h2>
+                    <p class="lead">What can go wrong with fixed joints?</p>
+                </div>
+
+                <div class="clinical-grid">
+                    <div class="clin-card">
+                        <div class="clin-icon">👶</div>
+                        <h3>Craniosynostosis</h3>
+                        <p>A baby's skull sutures close <strong>too early</strong>. The brain can't grow properly, and the head shape becomes unusual. Doctors treat it with surgery.</p>
+                    </div>
+                    <div class="clin-card">
+                        <div class="clin-icon">🦷</div>
+                        <h3>Periodontal Disease</h3>
+                        <p>Gum infection that damages the <strong>periodontal ligament</strong>. Over time, teeth can loosen and fall out. Daily brushing and flossing prevent it.</p>
+                    </div>
+                    <div class="clin-card">
+                        <div class="clin-icon">🦶</div>
+                        <h3>High Ankle Sprain</h3>
+                        <p>The syndesmosis between the tibia and fibula gets <strong>torn or stretched</strong>. Common in football and soccer players. Takes longer to heal than a normal sprain.</p>
+                    </div>
+                    <div class="clin-card">
+                        <div class="clin-icon">💥</div>
+                        <h3>Skull Fractures</h3>
+                        <p>A hard hit can break the skull across a suture line. Because the joints are strong, a fracture usually needs a lot of force — and needs medical attention right away.</p>
+                    </div>
+                    <div class="clin-card">
+                        <div class="clin-icon">🦴</div>
+                        <h3>Tooth Loss</h3>
+                        <p>If the gomphosis is damaged by injury or gum disease, the tooth may need to be <strong>removed or replaced</strong> with an implant.</p>
+                    </div>
+                    <div class="clin-card">
+                        <div class="clin-icon">🧬</div>
+                        <h3>Aging &amp; Fusion</h3>
+                        <p>As people age, sutures slowly <strong>fuse together</strong>. By old age, the skull bones may be one solid piece. This is normal but limits any future skull expansion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Comparison with other joints -->
+        <section class="section embryology" id="embryology">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-number">09</span>
+                    <h2>Fixed Joints vs. Other Joints</h2>
+                    <p class="lead">How do they compare with the other joint types in the body?</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="t-item">
+                        <div class="t-dot">1</div>
+                        <h4>Fixed Joints (Synarthrosis)</h4>
+                        <p><strong>Movement:</strong> None. <strong>Example:</strong> Skull sutures, teeth, tibia–fibula. <strong>Job:</strong> Stability and protection.</p>
+                    </div>
+                    <div class="t-item">
+                        <div class="t-dot">2</div>
+                        <h4>Slightly Movable Joints (Amphiarthrosis)</h4>
+                        <p><strong>Movement:</strong> A little bit. <strong>Example:</strong> The vertebrae in your back, the pubic symphysis. <strong>Job:</strong> Limited flexibility with strength.</p>
+                    </div>
+                    <div class="t-item">
+                        <div class="t-dot">3</div>
+                        <h4>Freely Movable Joints (Diarthrosis)</h4>
+                        <p><strong>Movement:</strong> Lots. <strong>Example:</strong> Hinge (knee), ball-and-socket (hip), pivot (neck). <strong>Job:</strong> Movement.</p>
+                    </div>
+                    <div class="t-item">
+                        <div class="t-dot">4</div>
+                        <h4>Why all three matter</h4>
+                        <p>Your body needs <strong>all three types</strong> together: fixed joints hold you together, slightly movable joints give you flexibility, and freely movable joints let you run, jump, and play.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Group 4 · Fixed Joints · Biology Presentation</p>
+            <p class="footer-sub">Made with pure HTML, CSS & JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- Floating scroll progress -->
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
